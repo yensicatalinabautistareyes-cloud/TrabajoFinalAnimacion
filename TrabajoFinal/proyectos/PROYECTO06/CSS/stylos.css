@@ -1,0 +1,323 @@
+* {
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    margin: 0;
+    background-color: #f5efe6;
+    color: #333;
+}
+
+/* Header*/
+
+header {
+    background-color: #159B61;
+    padding: 15px 25px;
+}
+
+/*Logo y título*/
+
+header h1 {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin: 5px 0 20px;
+    color: white;
+    font-family: Georgia, serif;
+    font-size: 50px;
+    letter-spacing: 2px;
+    text-shadow: 2px 2px #6b4f35;
+}
+
+header img {
+    width: 70px;
+    height: 70px;
+    object-fit: contain;
+}
+
+/* Menú*/
+
+#navegador {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+#navegador > a,
+.menu-item > a {
+    text-decoration: none;
+    color: #ffffff;
+    background-color: #d4a373;
+    padding: 10px 15px;
+    border-radius: 20px;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+#navegador > a:hover,
+.menu-item > a:hover {
+    background-color: #f5efe6;
+    color: #159B61;
+    transform: scale(1.05);
+}
+
+/* Menú despeglabe*/
+
+.menu-item {
+    position: relative;
+}
+
+.lista-opciones {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 160px;
+    margin: 5px 0 0;
+    padding: 5px;
+    background-color: white;
+    border-radius: 12px;
+    list-style: none;
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.3s;
+    z-index: 10;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.menu-item:hover .lista-opciones {
+    opacity: 1;
+    visibility: visible;
+}
+
+.lista-opciones li {
+    padding: 9px;
+    color: #159B61;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.lista-opciones li:hover {
+    background-color: #d4a373;
+    color: white;
+}
+
+/*Contenido*/
+
+main {
+    background-color: #f5efe6;
+    padding: 30px;
+}
+
+/*Presentación*/
+
+main section:first-child {
+    max-width: 900px;
+    margin: auto;
+    padding: 30px;
+    background-color: white;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+main section:first-child h2 {
+    color: #159B61;
+    font-family: Georgia, serif;
+    font-size: 25px;
+    margin-top: 20px;
+}
+
+main section:first-child p {
+    line-height: 1.7;
+    font-size: 16px;
+}
+
+main section:first-child ul {
+    display: inline-block;
+    text-align: left;
+    line-height: 1.8;
+    color: #555;
+}
+
+/* Productos */
+
+#caja {
+    max-width: 1200px;
+    margin: 35px auto;
+    padding: 10px;
+}
+
+#caja > article {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+
+/*Trajetas */
+
+.tarjeta {
+    background-color: white;
+    padding: 15px;
+    text-align: center;
+    border-radius: 20px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    transition: 0.3s;
+}
+
+.tarjeta:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+}
+
+.tarjeta img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+.tarjeta h2 {
+    color: #159B61;
+    font-family: Georgia, serif;
+    font-size: 21px;
+}
+
+.tarjeta p {
+    font-size: 14px;
+    margin: 8px 0;
+}
+
+/* Precio */
+
+.tarjeta p:nth-of-type(2) {
+    color: #b06b32;
+
+    font-weight: bold;
+
+    font-size: 18px;
+}
+
+/* Botón comprar */
+
+.boton-reserva {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 9px 20px;
+    background-color: #159B61;
+    color: white;
+    text-decoration: none;
+    border-radius: 20px;
+    transition: 0.3s;
+}
+
+.boton-reserva:hover {
+    background-color: #d4a373;
+    transform: scale(1.08);
+}
+
+/* Formulario */
+
+main section:last-child {
+    width: 400px;
+    max-width: 90%;
+    margin: 40px auto;
+    padding: 30px;
+    background-color: white;
+    border-radius: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    transition: 0.4s;
+}
+
+/*El formulario se agranda */
+
+main section:last-child:focus-within {
+    width: 550px;
+}
+
+/* Título del formulario*/
+
+main section:last-child h2 {
+    text-align: center;
+    color: #159B61;
+    font-family: Georgia, serif;
+    font-size: 28px;
+}
+
+/* Form */
+
+form {
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 8px;
+}
+
+/*Label */
+
+form label {
+    width: 100%;
+
+    font-weight: bold;
+
+    color: #555;
+
+    margin-top: 5px;
+}
+
+/* Input */
+
+form input {
+    width: 250px;
+    max-width: 100%;
+    padding: 11px;
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    outline: none;
+    font-size: 15px;
+    transition: 0.4s;
+}
+
+/* El input se agranda*/
+
+form input:focus {
+    width: 400px;
+    border-color: #159B61;
+    background-color: white;
+    box-shadow: 0 0 10px rgba(21, 155, 97, 0.4);
+}
+
+/* Botón registra */
+
+.boton {
+    margin-top: 10px;
+    padding: 11px 25px;
+    border: none;
+    background-color: #159B61;
+    color: white;
+    border-radius: 20px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.boton:hover {
+    background-color: #d4a373;
+    transform: scale(1.05);
+}
+
+/* Footer */
+
+footer {
+    padding: 20px;
+    background-color: #159B61;
+    color: white;
+    text-align: center;
+    font-size: 14px;
+}

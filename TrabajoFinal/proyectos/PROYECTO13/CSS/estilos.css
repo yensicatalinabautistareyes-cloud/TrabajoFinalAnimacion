@@ -1,0 +1,922 @@
+* {
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    margin: 0;
+    background-color: #f5efe6;
+    color: #333;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+/* Encabezado de la página */
+
+header {
+    background-color: #159B61;
+    padding: 15px 25px;
+}
+
+/* Logo de Catalina Shoes */
+
+.nav-logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.nav-logo img {
+    width: 150px;
+    height: 150px;
+    object-fit: contain;
+}
+
+/* Título principal */
+
+.titulo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin: 5px 0 20px;
+    color: white;
+    font-family: Georgia, serif;
+    font-size: 50px;
+    letter-spacing: 2px;
+    text-shadow: 2px 2px #6b4f35;
+    animation: aparecerTitulo 3s forwards;
+}
+
+/* Animación del título */
+
+@keyframes aparecerTitulo {
+    0% {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Menú de navegación */
+
+#navegador {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* Enlaces del menú */
+
+#navegador > a {
+    text-decoration: none;
+    color: white;
+    background-color: #e0bc97;
+    padding: 10px 15px;
+    border-radius: 20px;
+    font-size: 15px;
+    opacity: 0;
+    animation: entradaMenu 0.8s ease forwards;
+}
+
+/* Tiempo de aparición de cada enlace */
+
+#navegador > a:nth-child(1) {
+    animation-delay: 0.5s;
+}
+
+#navegador > a:nth-child(2) {
+    animation-delay: 1.3s;
+}
+
+#navegador > a:nth-child(3) {
+    animation-delay: 2.1s;
+}
+
+#navegador > a:nth-child(4) {
+    animation-delay: 2.9s;
+}
+
+#navegador > a:nth-child(5) {
+    animation-delay: 3.7s;
+}
+
+#navegador > a:nth-child(6) {
+    animation-delay: 4.5s;
+}
+
+#navegador > a:nth-child(7) {
+    animation-delay: 5.3s;
+}
+
+/* Animación del menú */
+
+@keyframes entradaMenu {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Efecto al pasar el mouse */
+
+#navegador > a:hover {
+    background-color: #f5efe6;
+    color: #159B61;
+}
+
+/* Primer banner - Ocupa todo el ancho de la página */
+
+.caja {
+    position: relative;
+    width: 100%;
+    max-width: none;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    overflow: hidden;
+}
+
+/* Imagen completa del primer banner */
+
+.caja #banner {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+/* Botones del primer banner */
+
+.caja button {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0, 0, 0, 0.5);
+    color: white;
+    border: none;
+    padding: 12px;
+    font-size: 22px;
+    cursor: pointer;
+    z-index: 2;
+}
+
+/* Botón anterior */
+
+.izquierda {
+    left: 15px;
+}
+
+/* Botón siguiente */
+
+.derecha {
+    right: 15px;
+}
+
+/* Efecto de los botones */
+
+.caja button:hover {
+    background-color: #159B61;
+}
+
+/* Contenedor de productos */
+
+#caja {
+    width: 100%;
+    max-width: 1200px;
+    margin: 35px auto;
+    padding: 10px;
+}
+
+/* Distribución de las tarjetas */
+
+#caja > article {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+}
+
+/* Tarjetas de productos */
+
+.tarjeta {
+    background-color: white;
+    padding: 15px;
+    text-align: center;
+    border-radius: 20px;
+    animation: aparecerSubiendo 1s forwards;
+    overflow: hidden;
+    transition: transform 0.2s ease,
+                background-color 0.2s ease;
+}
+
+/* Efecto al pasar el mouse por las tarjetas */
+
+.tarjeta:hover {
+    transform: translateY(-8px);
+    background-color: #d4a373;
+}
+
+/* Animación de aparición de las tarjetas */
+
+@keyframes aparecerSubiendo {
+    0% {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Imágenes de los productos */
+
+.tarjeta img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    border-radius: 15px;
+    animation: reducir 3s infinite;
+    transform-origin: center;
+}
+
+/* Animación de las imágenes */
+
+@keyframes reducir {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.15);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Títulos de los productos */
+
+.tarjeta h2 {
+    color: #159B61;
+    font-family: Georgia, serif;
+    font-size: 21px;
+}
+
+/* Descripciones de los productos */
+
+.tarjeta p {
+    font-size: 14px;
+    margin: 8px 0;
+}
+
+/* Precios de los productos */
+
+.tarjeta p:nth-of-type(2) {
+    color: #b06b32;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+/* Botón de compra */
+
+.boton-reserva {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 9px 20px;
+    background-color: #159B61;
+    color: white;
+    text-decoration: none;
+    border-radius: 20px;
+    animation: latir 1.5s infinite;
+}
+
+/* Efecto del botón de compra */
+
+.boton-reserva:hover {
+    background-color: #b06b32;
+}
+
+/* Animación del botón de compra */
+
+@keyframes latir {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.1);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Segundo banner - Tamaño fijo */
+
+.portada {
+    position: relative;
+    width: 800px;
+    max-width: 90%;
+    height: 300px;
+    margin: 25px auto;
+    padding: 0;
+    border-radius: 20px;
+    overflow: hidden;
+    background-color: #f5efe6;
+    display: flex;
+    align-items: center;
+}
+
+/* Imagen del segundo banner */
+
+.portada #visor {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    border-radius: 20px;
+    display: block;
+}
+
+/* Texto encima de la imagen */
+
+.texto-portada {
+    position: relative;
+    z-index: 1;
+    width: 60%;
+    padding: 35px;
+    color: white;
+    text-shadow: 1px 2px 5px black;
+}
+
+/* Texto de la colección */
+
+.sobretitulo {
+    font-size: 16px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+/* Título del segundo banner */
+
+#titulo-portada {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    margin: 15px 0;
+}
+
+/* Párrafos del segundo banner */
+
+.texto-portada p {
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+/* Botón para explorar el catálogo */
+
+.boton-claro {
+    display: inline-block;
+    background-color: #159B61;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 25px;
+    text-decoration: none;
+    margin-top: 10px;
+    transition: background-color 0.3s ease;
+}
+
+/* Efecto del botón del catálogo */
+
+.boton-claro:hover {
+    background-color: #d4a373;
+}
+
+/* Texto accesible para lectores de pantalla */
+
+.solo-lector {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Formulario de registro */
+
+.formulario {
+    width: 500px;
+    max-width: 90%;
+    margin: 50px auto;
+    padding: 35px;
+    background-color: white;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.10);
+    animation: aparecerFormulario 1s ease both;
+}
+
+/* Efecto al seleccionar un campo */
+
+.formulario:focus-within {
+    box-shadow: 0 8px 25px rgba(21, 155, 97, 0.15);
+}
+
+/* Título del formulario */
+
+.formulario h2 {
+    text-align: center;
+    color: #159B61;
+    font-family: Georgia, serif;
+    font-size: 28px;
+    margin-bottom: 25px;
+}
+
+/* Organización del formulario */
+
+.formulario form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Etiquetas del formulario */
+
+.formulario label {
+    color: #555;
+    font-size: 15px;
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+/* Campos del formulario */
+
+.formulario input {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1.5px solid #ddd;
+    border-radius: 10px;
+    outline: none;
+    font-size: 15px;
+    background-color: #fafafa;
+    transition: all 0.3s ease;
+    animation: aparecerInput 0.8s ease both;
+}
+
+/* Efecto al escribir en los campos */
+
+.formulario input:focus {
+    border-color: #159B61;
+    background-color: #f5fff9;
+    box-shadow: 0 0 8px rgba(21, 155, 97, 0.2);
+}
+
+/* Botón de registro */
+
+.boton-registra {
+    align-self: center;
+    margin-top: 15px;
+    padding: 12px 35px;
+    border: none;
+    background-color: #159B61;
+    color: white;
+    border-radius: 25px;
+    font-size: 16px;
+    cursor: pointer;
+    animation: lat 1.5s infinite;
+}
+
+/* Efecto del botón de registro */
+
+.boton-registra:hover {
+    background-color: #d4a373;
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Animación del botón de registro */
+
+@keyframes lat {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.1);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Animación del formulario */
+
+@keyframes aparecerFormulario {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Animación de los campos */
+
+@keyframes aparecerInput {
+    from {
+        opacity: 0;
+        transform: translateX(-15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Contenedor de WhatsApp flotante */
+
+.WhatsApp-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 9999;
+}
+
+/* Mensaje de bienvenida */
+
+.mensaje {
+    position: absolute;
+    bottom: 75px;
+    right: 0;
+    width: 260px;
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.2);
+    margin: 0;
+    animation: aparecerMensaje 0.8s ease both;
+}
+
+/* Título del mensaje */
+
+.mensaje h3 {
+    color: #159B61;
+    margin-bottom: 8px;
+}
+
+/* Texto del mensaje */
+
+.mensaje p {
+    color: #555;
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 12px;
+}
+
+/* Enlace del mensaje */
+
+.mensaje a {
+    display: block;
+    background: #159B61;
+    color: white;
+    text-align: center;
+    padding: 10px;
+    border-radius: 20px;
+    text-decoration: none;
+    transition: background 0.3s ease;
+}
+
+/* Efecto del enlace */
+
+.mensaje a:hover {
+    background: #117b4d;
+}
+
+/* Botón para cerrar el mensaje */
+
+.cerrar {
+    position: absolute;
+    right: 10px;
+    top: 5px;
+    cursor: pointer;
+    font-size: 20px;
+    background: transparent;
+    border: none;
+    color: #333;
+}
+
+/* Botón flotante de WhatsApp */
+
+.whatsApp {
+    width: 60px;
+    height: 60px;
+    background-color: #25D366;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 30px;
+    text-decoration: none;
+    animation: burbuja 2s ease-in-out infinite alternate;
+}
+
+/* Animación del botón de WhatsApp */
+
+@keyframes burbuja {
+    0% {
+        transform: scale(1);
+    }
+
+    100% {
+        transform: scale(1.08);
+    }
+}
+
+/* Animación del mensaje de bienvenida */
+
+@keyframes aparecerMensaje {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Pie de página */
+
+footer {
+    width: 100%;
+    background-color: #159B61;
+    color: white;
+    padding: 25px;
+    margin-top: auto;
+}
+
+/* Contenido del pie de página */
+
+.footer-inferior {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+/* Textos del pie de página */
+
+.footer-inferior p {
+    margin: 0;
+    font-family: Georgia, serif;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/* Accesibilidad del teclado */
+
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid #6b4f35;
+    outline-offset: 3px;
+}
+
+/* Accesibilidad de los campos */
+
+.formulario input:focus-visible {
+    outline: 3px solid #159B61;
+    outline-offset: 2px;
+}
+
+/* Diseño adaptable para tablets */
+
+@media (max-width: 900px) {
+
+    /* Tarjetas de productos */
+
+    #caja > article {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+
+    /* Título principal */
+
+    .titulo {
+        font-size: 38px;
+        text-align: center;
+    }
+
+    /* Primer banner */
+
+    .caja {
+        width: 100%;
+        height: auto;
+    }
+
+    .caja #banner {
+        width: 100%;
+        height: auto;
+    }
+
+    /* Segundo banner */
+
+    .portada {
+        width: 90%;
+        height: 280px;
+    }
+
+    .texto-portada {
+        width: 65%;
+        padding: 30px;
+    }
+
+    #titulo-portada {
+        font-size: 28px;
+    }
+
+    /* Pie de página */
+
+    .footer-inferior p {
+        font-size: 16px;
+    }
+}
+
+/* Diseño adaptable para celulares */
+
+@media (max-width: 600px) {
+
+    /* Encabezado */
+
+    header {
+        padding: 15px;
+    }
+
+    /* Logo */
+
+    .nav-logo img {
+        width: 100px;
+        height: 100px;
+    }
+
+    /* Título */
+
+    .titulo {
+        font-size: 28px;
+        text-align: center;
+    }
+
+    /* Menú */
+
+    #navegador {
+        gap: 8px;
+    }
+
+    #navegador > a {
+        font-size: 13px;
+        padding: 8px 12px;
+    }
+
+    /* Primer banner */
+
+    .caja {
+        width: 100%;
+        height: auto;
+        margin: 0;
+        border-radius: 0;
+    }
+
+    .caja #banner {
+        width: 100%;
+        height: auto;
+    }
+
+    .caja button {
+        padding: 10px;
+        font-size: 18px;
+    }
+
+    .izquierda {
+        left: 10px;
+    }
+
+    .derecha {
+        right: 10px;
+    }
+
+    /* Tarjetas de productos */
+
+    #caja > article {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .tarjeta img {
+        height: 240px;
+    }
+
+    /* Segundo banner */
+
+    .portada {
+        width: 95%;
+        height: 200px;
+        border-radius: 15px;
+    }
+
+    .portada #visor {
+        border-radius: 15px;
+    }
+
+    .texto-portada {
+        width: 80%;
+        padding: 15px;
+    }
+
+    #titulo-portada {
+        font-size: 20px;
+    }
+
+    /* Formulario */
+
+    .formulario {
+        padding: 20px;
+    }
+
+    /* WhatsApp */
+
+    .mensaje {
+        width: 230px;
+    }
+
+    .whatsApp {
+        width: 50px;
+        height: 50px;
+        font-size: 25px;
+    }
+
+    /* Pie de página */
+
+    .footer-inferior {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+    }
+
+    .footer-inferior p {
+        font-size: 15px;
+    }
+}
+
+/* Accesibilidad para reducir animaciones */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    #navegador > a {
+        opacity: 1;
+    }
+}

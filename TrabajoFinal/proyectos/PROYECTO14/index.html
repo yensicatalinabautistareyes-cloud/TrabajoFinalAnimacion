@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CATALINA SHOES, tienda de calzado para todos los estilos.">
+    <title>CATALINA SHOES</title>
+    <link rel="stylesheet" href="CSS/estilos.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+</head>
+<body>
+    <header>
+        <a href="#" class="nav-logo" aria-label="Inicio de Catalina Shoes">
+            <img src="./media/Imagenes/logo.png" alt="Logo de Catalina Shoes">
+        </a>
+        <h1 class="titulo">CATALINA SHOES</h1>
+        <nav id="navegador" aria-label="Menú principal">
+            <a href="#">Inicio</a>
+            <a href="#">Tendencias</a>
+            <a href="#">Marcas</a>
+            <a href="#">Deportes</a>
+            <a href="#registro">Registro</a>
+            <a href="#">Pedidos y devoluciones</a>
+            <a href="#">Servicios</a>
+        </nav>
+    </header>
+    <!-- SESIÓN 14: Panel lateral con SVG y submenús -->
+    <aside class="menu-lateral">
+        <button class="boton-vertical" type="button" aria-controls="panel-categorias" aria-expanded="false">
+            <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 6H21 M3 12H21 M3 18H21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <span>CATEGORÍAS</span>
+        </button>
+        <nav class="panel-lateral" id="panel-categorias" aria-label="Categorías de calzado">
+            <h2>Nuestras colecciones</h2>
+            <details>
+                <summary>Calzado de vestir</summary>
+                <a href="#stilettos">
+                    <img src="./media/Imagenes/stilletos.jpg" alt="">
+                    <span>Stilettos</span>
+                </a>
+                <a href="#tacones">
+                    <img src="./media/Imagenes/tacones.jpg" alt="">
+                    <span>Tacones</span>
+                </a>
+            </details>
+            <details>
+                <summary>Calzado casual</summary>
+                <a href="#botines">
+                    <img src="./media/Imagenes/botines.jpg" alt="">
+                    <span>Botines</span>
+                </a>
+                <a href="#flats">
+                    <img src="./media/Imagenes/flats.jpg" alt="">
+                    <span>Flats</span>
+                </a>
+                <a href="#mocasines">
+                    <img src="./media/Imagenes/mocasines.jpg" alt="">
+                    <span>Mocasines</span>
+                </a>
+                <a href="#zapatillas">
+                    <img src="./media/Imagenes/zapatillas.jpg" alt="">
+                    <span>Zapatillas</span>
+                </a>
+            </details>
+            <details>
+                <summary>Calzado de verano</summary>
+                <a href="#chanclas">
+                    <img src="./media/Imagenes/chanclas.jpg" alt="">
+                    <span>Chanclas</span>
+                </a>
+                <a href="#sandalias">
+                    <img src="./media/Imagenes/sandaliasvestir.jpg" alt="">
+                    <span>Sandalias</span>
+                </a>
+            </details>
+        </nav>
+    </aside>
+    <main>
+        <section class="caja" aria-label="Promociones de Catalina Shoes" onmouseenter="detener()"
+            onmouseleave="iniciar()" onfocusin="detener()"
+            onfocusout="if (!this.contains(event.relatedTarget)) iniciar()">
+            <img id="banner" src="./media/Imagenes/banner.png" alt="Banner promocional de zapatos">
+            <button type="button" class="izquierda" onclick="mover(-1)" aria-label="Imagen anterior">
+                ❮
+            </button>
+            <button type="button" class="derecha" onclick="mover(1)" aria-label="Imagen siguiente">
+                ❯
+            </button>
+        </section>
+        <section id="caja" aria-label="Catálogo de calzado">
+            <article>
+                <div class="tarjeta" id="botines">
+                    <img src="./media/Imagenes/botines.jpg" alt="Botines de mujer">
+                    <h2>Botines</h2>
+                    <p>Colección Fashion</p>
+                    <p>S/ 159.90</p>
+                    <p>✨ “Tu estilo comienza con el par perfecto”</p>
+                    <a href="#" class="boton-reserva">
+                        Comprar
+                    </a>
+                </div>
+                <div class="tarjeta" id="flats">
+                    <img src="./media/Imagenes/flats.jpg" alt="Zapatos flats de mujer">
+                    <h2>Flats</h2>
+                    <p>Colección Fashion</p>
+                    <p>S/ 139.90</p>
+                    <p>✨ “Tu estilo comienza con el par perfecto”</p>
+                    <a href="#" class="boton-reserva">
+                        Comprar
+                    </a>
+                </div>
+                <div class="tarjeta" id="mocasines">
+                    <img src="./media/Imagenes/mocasines.jpg" alt="Mocasines de mujer">
+                    <h2>Mocasines</h2>
+                    <p>Colección Fashion</p>
+                    <p>S/ 159.90</p>
+                    <p>✨ “Tu estilo comienza con el par perfecto”</p>
+                    <a href="#" class="boton-reserva">
+                        Comprar
+                    </a>
+                </div>
+                <div class="tarjeta" id="stilettos">
+                    <img src="./media/Imagenes/stilletos.jpg" alt="Zapatos de vestir stilettos">
+                    <h2>Stilletos</h2>
+                    <p>Colección Fashion</p>
+                    <p>S/ 129.90</p>
+                    <p>✨ “Tu estilo comienza con el par perfecto”</p>
+                    <a href="#" class="boton-reserva">
+                        Comprar
+                    </a>
+                </div>
+                <div class="tarjeta" id="tacones">
+                    <img src="./media/Imagenes/tacones.jpg" alt="Tacones de vestir">
+                    <h2>Tacones</h2>
+                    <p>Colección Fashion</p>
+                    <p>S/ 139.90</p>
+                    <p>✨ “Tu estilo comienza con el par perfecto”</p>
+                    <a href="#" class="boton-reserva">
+                        Comprar
+                    </a>
+                </div>
+                <div class="tarjeta" id="chanclas">
+                    <img src="./media/Imagenes/chanclas.jpg" alt="Chanclas de mujer">
+                    <h2>Chanclas</h2>
+                    <p>Colección Summer</p>
+                    <p>S/ 89.90</p>
+                    <p>✨ “Tu estilo comienza con el par perfecto”</p>
+                    <a href="#" class="boton-reserva">
+                        Comprar
+                    </a>
+                </div>
+                <div class="tarjeta" id="sandalias">
+                    <img src="./media/Imagenes/sandaliasvestir.jpg" alt="Sandalias de vestir">
+                    <h2>Sandalias</h2>
+                    <p>Colección Summer</p>
+                    <p>S/ 89.90</p>
+                    <p>✨ “Tu estilo comienza con el par perfecto”</p>
+                    <a href="#" class="boton-reserva">
+                        Comprar
+                    </a>
+                </div>
+                <div class="tarjeta" id="zapatillas">
+                    <img src="./media/Imagenes/zapatillas.jpg" alt="Zapatillas de mujer">
+                    <h2>Zapatillas</h2>
+                    <p>Colección Urbano</p>
+                    <p>S/ 119.90</p>
+                    <p>✨ “Tu estilo comienza con el par perfecto”</p>
+                    <a href="#" class="boton-reserva">
+                        Comprar
+                    </a>
+                </div>
+
+            </article>
+        </section>
+        <section class="portada" >
+            <img id="visor" src="./media/Imagenes/banner4.png" alt="Colección de calzado 2026">
+            <div class="texto-portada">
+                <p class="sobretitulo" >COLECCIÓN 2026</p>
+                <h1 id="titulo-portada" >Camina con tu propio estilo</h1>
+                <p class="solo-lector"></p>
+            </div>
+        </section>
+        <section class="formulario" id="registro">
+            <h2>Regístrate</h2>
+            <form>
+                <label for="nom">Nombres:</label>
+                <input type="text" id="nom" name="nombre" placeholder="Ingresa tus nombres" autocomplete="given-name"
+                    required>
+
+                <label for="apelli">Apellidos:</label>
+                <input type="text" id="apelli" name="apellidos" placeholder="Ingresa tus apellidos"
+                    autocomplete="family-name" required>
+
+                <label for="cell">N° de celular:</label>
+                <input type="tel" id="cell" name="celular" placeholder="Ingresa tu número de celular" autocomplete="tel"
+                    required>
+
+                <label for="email">Correo:</label>
+                <input type="email" id="email" name="correo" placeholder="Ingresa tu correo" autocomplete="email"
+                    required>
+
+                <button type="submit" class="boton-registra">
+                    Registrar
+                </button>
+
+            </form>
+        </section>
+        <div class="WhatsApp-container">
+            <div class="mensaje">
+                <button type="button" class="cerrar" aria-label="Cerrar mensaje">
+                    ×
+                </button>
+                <h3>👋 ¡Bienvenido!</h3>
+                <p>
+                    ¡Hola! Nos alegra tenerte por aquí.
+                    ¿Necesitas ayuda o tienes alguna consulta?
+                </p>
+                <a href="https://wa.me/51957379419" target="_blank" rel="noopener noreferrer">
+                    <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+                    ¡Escríbenos!
+                </a>
+
+            </div>
+            <a href="https://wa.me/51957379419" class="whatsApp" target="_blank" rel="noopener noreferrer"
+                aria-label="Contactar por WhatsApp">
+                <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+            </a>
+        </div>
+    </main>
+    <footer>
+        <div class="footer-inferior">
+            <p>
+                © 2026 CATALINA SHOES.
+                Todos los derechos reservados.
+            </p>
+            <p>
+                WEB MASTER: YENSI BAUTISTA
+            </p>
+        </div>
+    </footer>
+    <script src="./JS/app.js"></script>
+
+</body>
+
+</html>

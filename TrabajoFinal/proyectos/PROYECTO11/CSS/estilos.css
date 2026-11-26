@@ -1,0 +1,506 @@
+* {
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    margin: 0;
+    background-color: #f5efe6;
+    color: #333;
+}
+
+header {
+    background-color: #159B61;
+    padding: 15px 25px;
+}
+
+.nav-logo {
+    grid-column: 1;
+    grid-row: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.nav-logo img {
+    width: 150px;
+    height: 150px;
+}
+
+/* TÍTULO */
+.titulo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin: 5px 0 20px;
+    color: white;
+    font-family: Georgia, serif;
+    font-size: 50px;
+    letter-spacing: 2px;
+    text-shadow: 2px 2px #6b4f35;
+    animation: aparecerTitulo 3s forwards;
+}
+
+@keyframes aparecerTitulo {
+    0% {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* NAVEGADOR */
+#navegador {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+#navegador > a {
+    text-decoration: none;
+    color: white;
+    background-color: #e0bc97;
+    padding: 10px 15px;
+    border-radius: 20px;
+    font-size: 15px;
+    opacity: 0;
+    animation: entradaMenu 0.8s ease forwards;
+}
+
+#navegador > a:nth-child(1) {
+    animation-delay: 0.5s;
+}
+
+#navegador > a:nth-child(2) {
+    animation-delay: 1.3s;
+}
+
+#navegador > a:nth-child(3) {
+    animation-delay: 2.1s;
+}
+
+#navegador > a:nth-child(4) {
+    animation-delay: 2.9s;
+}
+
+#navegador > a:nth-child(5) {
+    animation-delay: 3.7s;
+}
+
+#navegador > a:nth-child(6) {
+    animation-delay: 4.5s;
+}
+
+#navegador > a:nth-child(7) {
+    animation-delay: 5.3s;
+}
+
+@keyframes entradaMenu {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#navegador > a:hover {
+    background-color: #f5efe6;
+    color: #159B61;
+    transform: scale(1.08);
+}
+
+/* BANNER DE OFERTA */
+.banner-oferta {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #e0bc97;
+    padding: 30px;
+    text-align: center;
+    overflow: hidden;
+    animation: animarBanner 1s ease-in-out infinite alternate;
+    font-weight: bold;
+}
+
+.contenedor-banner {
+    color: white;
+    font-size: 24px;
+}
+
+
+/* ANIMACIÓN DEL BANNER */
+@keyframes animarBanner {
+    0% {
+        background-color: #e0bc97;
+        transform: scale(1);
+        letter-spacing: normal;
+    }
+
+    100% {
+        background-color: #d4a373;
+        transform: scale(1.1);
+        letter-spacing: 10px;
+    }
+}
+
+/* ANIMACIÓN DEL DESCUENTO */
+@keyframes pulso {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+/* CONTENEDOR DE PRODUCTOS */
+#caja {
+    max-width: 1200px;
+    margin: 35px auto;
+    padding: 10px;
+}
+
+#caja > article {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+}
+
+/* TARJETAS */
+.tarjeta {
+    background-color: white;
+    padding: 15px;
+    text-align: center;
+    border-radius: 20px;
+    animation: aparecerSubiendo 1s forwards;
+    overflow: hidden;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.tarjeta:hover {
+    transform: translateY(-8px);
+    background-color: #d4a373;
+}
+
+@keyframes aparecerSubiendo {
+    0% {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* IMÁGENES DE PRODUCTOS */
+.tarjeta img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    border-radius: 15px;
+    animation: reducir 3s infinite;
+    transform-origin: center;
+}
+
+@keyframes reducir {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.15);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* TEXTOS DE PRODUCTOS */
+.tarjeta h2 {
+    color: #159B61;
+    font-family: Georgia, serif;
+    font-size: 21px;
+}
+
+.tarjeta p {
+    font-size: 14px;
+    margin: 8px 0;
+}
+
+.tarjeta p:nth-of-type(2) {
+    color: #b06b32;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+/* BOTÓN DE RESERVA */
+@keyframes latir {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.1);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+.boton-reserva {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 9px 20px;
+    background-color: #159B61;
+    color: white;
+    text-decoration: none;
+    border-radius: 20px;
+    animation: latir 1.5s infinite;
+}
+
+/* FORMULARIO DE REGISTRO */
+.formulario {
+    width: 500px;
+    max-width: 90%;
+    margin: 50px auto;
+    padding: 35px;
+    background-color: white;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.10);
+    animation: aparecerFormulario 1s ease both;
+}
+
+/* EFECTO DEL FORMULARIO */
+.formulario:focus-within {
+    box-shadow: 0 8px 25px rgba(21, 155, 97, 0.15);
+}
+
+/* TÍTULO DEL FORMULARIO */
+.formulario h2 {
+    text-align: center;
+    color: #159B61;
+    font-family: Georgia, serif;
+    font-size: 28px;
+    margin-bottom: 25px;
+}
+
+/* ESTRUCTURA DEL FORMULARIO */
+.formulario form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* ETIQUETAS */
+.formulario label {
+    color: #555;
+    font-size: 15px;
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+/* CAMPOS DE ENTRADA */
+.formulario input {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1.5px solid #ddd;
+    border-radius: 10px;
+    outline: none;
+    font-size: 15px;
+    background-color: #fafafa;
+    transition: all 0.3s ease;
+    animation: aparecerInput 0.8s ease both;
+}
+
+/* EFECTO AL SELECCIONAR */
+.formulario input:focus {
+    border-color: #159B61;
+    background-color: #f5fff9;
+    box-shadow: 0 0 8px rgba(21, 155, 97, 0.2);
+}
+
+/* BOTÓN REGISTRAR */
+.boton-registra {
+    align-self: center;
+    margin-top: 15px;
+    padding: 12px 35px;
+    border: none;
+    background-color: #159B61;
+    color: white;
+    border-radius: 25px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    animation: lat 1.5s infinite;
+}
+
+/* EFECTO DEL BOTÓN */
+.boton-registra:hover {
+    background-color: #d4a373;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.15);
+}
+
+/*latir boton*/
+@keyframes lat {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.1);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+
+/* ANIMACIONES DEL FORMULARIO */
+@keyframes aparecerFormulario {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes aparecerInput {
+    from {
+        opacity: 0;
+        transform: translateX(-15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* WHATSAPP - POSICIÓN FIJA */
+.WhatsApp-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 9999;
+}
+
+/* MENSAJE DE BIENVENIDA */
+.mensaje {
+    position: absolute;
+    bottom: 75px;
+    right: 0;
+    width: 260px;
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.2);
+    margin: 0;
+    animation: aparecerMensaje 0.8s ease both;
+}
+
+.mensaje h3 {
+    color: #159B61;
+    margin-bottom: 8px;
+}
+
+.mensaje p {
+    color: #555;
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 12px;
+}
+
+/* ENLACE DEL MENSAJE */
+.mensaje a {
+    display: block;
+    background: #159B61;
+    color: white;
+    text-align: center;
+    padding: 10px;
+    border-radius: 20px;
+    text-decoration: none;
+    transition: background 0.3s ease;
+}
+
+.mensaje a:hover {
+    background: #159B61;
+
+}
+
+/* BOTÓN PARA CERRAR */
+.cerrar {
+    position: absolute;
+    right: 10px;
+    top: 5px;
+    cursor: pointer;
+    font-size: 20px;
+}
+
+/* BOTÓN FLOTANTE DE WHATSAPP */
+.whatsApp {
+    width: 60px;
+    height: 60px;
+    background-color: #25D366;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 30px;
+    text-decoration: none;
+    animation: burbuja 2s ease-in-out infinite alternate;
+}
+
+@keyframes burbuja {
+    0% {
+        transform: scale(1);
+    }
+
+    100% {
+        transform: scale(1.08);
+    }
+}
+
+/* APARICIÓN DEL MENSAJE */
+@keyframes aparecerMensaje {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* FOOTER */
+footer {
+    padding: 20px;
+    background-color: #159B61;
+    color: white;
+    text-align: center;
+    font-size: 14px;
+}
